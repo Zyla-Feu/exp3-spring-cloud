@@ -1,0 +1,53 @@
+server:
+  port: 14400
+
+demo:
+  message: "hello from config repo for cart-service"
+
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 1000
+            readTimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,busrefresh,circuitbreakers,circuitbreakerevents,ratelimiters,ratelimiterevents,bulkheads,bulkheadevents
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      circuitBreakerA:
+        failureRateThreshold: 30
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 3
+      circuitBreakerB:
+        failureRateThreshold: 50
+        slowCallRateThreshold: 30
+        slowCallDurationThreshold: 2s
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 3
+  bulkhead:
+    instances:
+      bulkheadA:
+        maxConcurrentCalls: 10
+        maxWaitDuration: 20ms
+  ratelimiter:
+    instances:
+      rateLimiterA:
+        limitRefreshPeriod: 2s
+        limitForPeriod: 5
+        timeoutDuration: 0ms

@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: user-service
+  cloud:
+    config:
+      uri: http://localhost:15000
+      discovery:
+        enabled: true
+        service-id: config-service
+      profile: dev
+      label: master
+      fail-fast: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:18000/eureka/,http://localhost:18001/eureka/,http://localhost:18002/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,busrefresh

@@ -1,0 +1,50 @@
+server:
+  port: 12000
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+                  - "http://127.0.0.1:5173"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+                allowCredentials: true
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/user/**
+            - id: cart-service
+              uri: lb://cart-service
+              predicates:
+                - Path=/cart/**
+              filters:
+                - CircuitBreaker=name=cartCircuitBreaker,fallbackUri=forward:/fallback
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      cartCircuitBreaker:
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,refresh,busrefresh

@@ -1,0 +1,45 @@
+server:
+  port: 15002
+spring:
+  application:
+    name: config-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_GIT_URI:https://gitee.com/zyla0026/config.git}
+          default-label: ${CONFIG_GIT_LABEL:master}
+          username: ${CONFIG_GIT_USERNAME:}
+          password: ${CONFIG_GIT_PASSWORD:}
+          clone-on-start: false
+    bus:
+      enabled: true
+      destination: springCloudBus
+    stream:
+      bindings:
+        springCloudBusInput:
+          destination: springCloudBus
+          group: "${spring.application.name}"
+        springCloudBusOutput:
+          destination: springCloudBus
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,busrefresh
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    instance-id: "${spring.application.name}:${server.port}"
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:18000/eureka/,http://localhost:18001/eureka/,http://localhost:18002/eureka/}

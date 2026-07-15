@@ -1,0 +1,53 @@
+# Maven build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Logs
+.logs/
+logs/
+*.log
+
+# Codex / agents / AI generated workspace files
+.codex/
+.agents/
+.codex_work/
+attachments/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Local secrets
+.env
+.env.*
+*.local
+application-local.yml
+application-local.properties
+bootstrap-local.yml
+bootstrap-local.properties
+
+# Keys / credentials
+*.pem
+*.key
+*.p12
+*.jks
+id_rsa
+id_rsa.pub

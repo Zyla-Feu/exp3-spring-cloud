@@ -1,0 +1,5 @@
+server:
+  port: 14100
+
+demo:
+  message: "hello from config repo for user-service"
